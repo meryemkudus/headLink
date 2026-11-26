@@ -1,0 +1,64 @@
+name: 'HeadLink Functional Test Suite'
+version: 1
+author: 'HeadLink Biomedical Engineering Project'
+steps:
+  # Test 1: Startup initialization and neutral auto-calibration
+  - wait-serial: 'HeadLink Ready!'
+  - wait-serial: 'CALIBRATED ->'
+
+  # Test 2: Right tilt -> Next message (NEED WATER -> NEED HELP) + anti-repeat hold
+  - set-control:
+      part-id: mpu
+      name: accelX
+      value: 0.55
+  - wait-serial: 'RIGHT TILT -> NEED HELP'
+  - delay: 800ms
+
+  # Test 3: Return to neutral -> Re-arm system
+  - set-control:
+      part-id: mpu
+      name: accelX
+      value: 0
+  - wait-serial: 'Returned to NEUTRAL -> READY'
+
+  # Test 4: Left tilt -> Previous message (NEED HELP -> NEED WATER) + return to neutral
+  - set-control:
+      part-id: mpu
+      name: accelX
+      value: -0.55
+  - wait-serial: 'LEFT TILT -> NEED WATER'
+  - set-control:
+      part-id: mpu
+      name: accelX
+      value: 0
+  - wait-serial: 'Returned to NEUTRAL -> READY'
+
+  # Test 5: Forward tilt -> Confirm message + Buzzer + return to neutral
+  - set-control:
+      part-id: mpu
+      name: accelY
+      value: 0.55
+  - wait-serial: 'FORWARD TILT -> CONFIRMED: NEED WATER'
+  - delay: 2200ms
+  - set-control:
+      part-id: mpu
+      name: accelY
+      value: 0
+  - wait-serial: 'Returned to NEUTRAL -> READY'
+
+  # Test 6: Calibration button press at tilted posture
+  - set-control:
+      part-id: mpu
+      name: accelX
+      value: 0.25
+  - delay: 300ms
+  - set-control:
+      part-id: btn1
+      name: pressed
+      value: 1
+  - delay: 120ms
+  - set-control:
+      part-id: btn1
+      name: pressed
+      value: 0
+  - wait-serial: 'CALIBRATED ->'

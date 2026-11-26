@@ -1,0 +1,12 @@
+# Compiled Arduino / Wokwi build outputs
+build/
+*.hex
+*.elf
+*.bin
+*.eep
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
