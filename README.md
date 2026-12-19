@@ -1,8 +1,7 @@
 # HeadLink: An Assistive Communication Interface Controlled by Head Movements
 
-**Course:** Microcontrollers (3rd-Year Biomedical Engineering)  
-**Microcontroller:** Arduino UNO R3 (ATmega328P)  
-**Target Users:** Patients with severe upper-limb motor impairment or speech difficulties who retain controlled head movement (e.g., spinal cord injury, ALS, stroke rehabilitation).
+
+**Target Users:** Patients with speech difficulties.
 
 ---
 
