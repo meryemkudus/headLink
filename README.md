@@ -144,15 +144,3 @@ flowchart TD
 | Wokwi Live Test — Forward Tilt Confirmation & Buzzer | Wokwi Simulation | **VERIFIED (Passed)** | Serial log confirmed `FORWARD TILT -> CONFIRMED` for `NEED WATER`, `CALL NURSE`, and `NEED HELP`, entering `CONFIRMED` for 2 s with buzzer activation, then unlocking on neutral return. |
 | Wokwi Live Test — Calibration Pushbutton (`D2`) | Wokwi Simulation | **VERIFIED (Passed)** | Serial log confirmed `CALIBRATED -> zeroX=-1.47 zeroY=-0.98`, immediately resetting readings to `tiltX=0.00 \| tiltY=0.00` in `State=READY`. |
 | Physical Breadboard & Headband Prototype Tests (axis direction, physical LCD address `0x27`/`0x3F` & contrast pot, neck threshold tuning) | Physical Hardware | **MANUAL TEST REQUIRED** | Must be verified on physical hardware once assembled. |
-
----
-
-## 8. BME 319 Validation Experiment Template (Project 09 Rubric)
-
-To satisfy the **BME 319 Validation** section (comparing different thresholds and dwell times on predefined messaging tasks), adjust `TILT_THRESHOLD` and `HOLD_TIME_MS` at the top of `sketch/sketch.ino` and record the **Selection Time** printed by the Serial Monitor along with any **Incorrect Commands** (e.g., accidental triggers, overshoots, or wrong confirmations):
-
-| Trial Config | `TILT_THRESHOLD` (m/s²) | `HOLD_TIME_MS` (ms) | Target Task (e.g., Select & Confirm `IN PAIN`) | Selection Time (s) *(from Serial)* | Incorrect Commands *(count)* | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Config A (Sensitive)** | `2.5` (~15°) | `100` | `NEED WATER` → `IN PAIN` (Confirm) | *(measure)* | *(count)* | Faster, higher chance of accidental triggers |
-| **Config B (Balanced — Default)** | `3.5` (~21°) | `200` | `NEED WATER` → `IN PAIN` (Confirm) | *(measure)* | *(count)* | Recommended baseline |
-| **Config C (Strict)** | `4.5` (~27°) | `400` | `NEED WATER` → `IN PAIN` (Confirm) | *(measure)* | *(count)* | Fewer false triggers, slower selection |
