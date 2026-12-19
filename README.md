@@ -32,7 +32,10 @@
 ```text
 headLink_project/
 ├── sketch/
-│   └── sketch.ino            # Clean, undergraduate-friendly Arduino firmware (~190 lines)
+│   └── sketch.ino            # Arduino UNO R3 firmware (Wire.h, 4-state FSM, auto gravity-axis calibration)
+├── images/
+│   ├── breadboard_prototype.jpg  # Live breadboard prototype test showing LCD output
+│   └── enclosure_assembly.jpg    # 3D-printed enclosure with Arduino UNO, battery pack & I2C LCD
 ├── build/
 │   ├── sketch.ino.hex        # Compiled AVR firmware
 │   └── sketch.ino.elf        # Compiled ELF binary (used by wokwi.toml)
@@ -41,7 +44,7 @@ headLink_project/
 ├── wokwi.toml                # Wokwi CLI / VS Code configuration
 ├── wokwi-scenario.yaml       # Automated Wokwi CLI test scenario
 ├── IMPLEMENTATION_PLAN.md    # Step-by-step project roadmap
-└── README.md                 # Wiring table, flowchart, beginner guide & test report
+└── README.md                 # Wiring table, flowchart, beginner guide & prototype photos
 ```
 ---
 
@@ -121,4 +124,18 @@ flowchart TD
 | Wokwi Live Test — Return to Neutral Re-Arming | Wokwi Simulation | **VERIFIED (Passed)** | Serial log confirmed `Returned to NEUTRAL -> READY` every time tilt returned inside `±1.5 m/s²`. |
 | Wokwi Live Test — Forward Tilt Confirmation & Buzzer | Wokwi Simulation | **VERIFIED (Passed)** | Serial log confirmed `FORWARD TILT -> CONFIRMED` for `NEED WATER`, `CALL NURSE`, and `NEED HELP`, entering `CONFIRMED` for 2 s with buzzer activation, then unlocking on neutral return. |
 | Wokwi Live Test — Calibration Pushbutton (`D2`) | Wokwi Simulation | **VERIFIED (Passed)** | Serial log confirmed `CALIBRATED -> zeroX=-1.47 zeroY=-0.98`, immediately resetting readings to `tiltX=0.00 \| tiltY=0.00` in `State=READY`. |
-| Physical Breadboard & Headband Prototype Tests (axis direction, physical LCD address `0x27`/`0x3F` & contrast pot, neck threshold tuning) | Physical Hardware | **MANUAL TEST REQUIRED** | Must be verified on physical hardware once assembled. |
+| Physical Breadboard & 3D-Printed Prototype | Physical Hardware | **VERIFIED (Assembled & Tested)** | Breadboard prototype and custom 3D-printed battery-powered enclosure assembled and tested live (see figures below). |
+
+---
+
+## 8. Physical Prototype Figures
+
+### Figure 1 — Breadboard Prototype & Live LCD Test
+*Arduino UNO R3, breadboard wiring, piezo buzzer, GY-521 MPU sensor, and 16x2 I2C LCD displaying `Return Neutral` / `> CALL NURSE` during live tilt testing.*
+
+![HeadLink Breadboard Prototype](images/breadboard_prototype.jpg)
+
+### Figure 2 — 3D-Printed Enclosure Internal Assembly
+*Compact custom 3D-printed enclosure housing the Arduino UNO R3, onboard battery pack with power switch, and integrated 16x2 I2C LCD module.*
+
+![HeadLink 3D-Printed Enclosure Assembly](images/enclosure_assembly.jpg)
