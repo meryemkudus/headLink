@@ -44,31 +44,9 @@ headLink_project/
 ├── IMPLEMENTATION_PLAN.md    # Step-by-step project roadmap
 └── README.md                 # Wiring table, flowchart, beginner guide & test report
 ```
-
 ---
 
-## 3. Complete Circuit & Wiring Table
-
-Both the **MPU6050** (I2C address `0x68`) and the **16x2 I2C LCD** (I2C address `0x27`) share the Arduino UNO's two hardware I2C pins (`A4 = SDA`, `A5 = SCL`). Because their addresses are different, they work together on the same wires without conflict.
-
-| Component | Component Pin | Arduino UNO R3 Pin | Wokwi Connection | Wire Color | Purpose / Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **MPU6050** (`mpu`, `0x68`) | `VCC` | `5V` | `uno:5V` → `mpu:VCC` | Red | Physical GY-521 module has an onboard 3.3V regulator; Wokwi UNO simulates `5V`. |
-| **MPU6050** (`mpu`, `0x68`) | `GND` | `GND` | `uno:GND.2` → `mpu:GND` | Black | Common ground (`AD0` unconnected keeps address `0x68`). |
-| **MPU6050** (`mpu`, `0x68`) | `SDA` | `A4` (SDA) | `uno:A4` → `mpu:SDA` | Green | Shared I2C data line. |
-| **MPU6050** (`mpu`, `0x68`) | `SCL` | `A5` (SCL) | `uno:A5` → `mpu:SCL` | Yellow | Shared I2C clock line. |
-| **16x2 I2C LCD** (`lcd`, `0x27`) | `VCC` | `5V` | `uno:5V` → `lcd:VCC` | Red | +5V LCD power and backlight. |
-| **16x2 I2C LCD** (`lcd`, `0x27`) | `GND` | `GND` | `uno:GND.1` → `lcd:GND` | Black | Common ground. |
-| **16x2 I2C LCD** (`lcd`, `0x27`) | `SDA` | `A4` (SDA) | `uno:A4` → `lcd:SDA` | Green | Shared I2C data line. |
-| **16x2 I2C LCD** (`lcd`, `0x27`) | `SCL` | `A5` (SCL) | `uno:A5` → `lcd:SCL` | Yellow | Shared I2C clock line. |
-| **Piezo Buzzer** (`bz1`) | `2` (`+` Red) | `D8` | `uno:8` → `bz1:2` | Orange | Sound output via `tone()`. On a real breadboard, add a `100–220 Ω` resistor in series for passive buzzers. |
-| **Piezo Buzzer** (`bz1`) | `1` (`-` Black) | `GND` | `uno:GND.1` → `bz1:1` | Black | Common ground. |
-| **Calibration Button** (`btn1`) | `1.l` | `D2` | `uno:2` → `btn1:1.l` | Blue | Uses `INPUT_PULLUP` (reads `HIGH` when unpressed, `LOW` when pressed—no external resistor needed). |
-| **Calibration Button** (`btn1`) | `2.l` | `GND` | `uno:GND.3` → `btn1:2.l` | Black | Pulls `D2` to `GND` when pressed. |
-
----
-
-## 4. Finite State Machine & Program Flowchart
+## 3. Finite State Machine & Program Flowchart
 
 ```mermaid
 flowchart TD
@@ -101,7 +79,7 @@ flowchart TD
 
 ---
 
-## 5. Beginner-Friendly Engineering Explanation
+## 4. Beginner-Friendly Engineering Explanation
 
 ### How the Hardware Works
 - **Arduino UNO R3:** Reads the sensor, runs the 3-state Finite State Machine, updates the LCD, and controls the buzzer.
@@ -120,7 +98,7 @@ flowchart TD
 
 ---
 
-## 6. How to Test in Wokwi (Free Browser Simulator)
+## 5. How to Test in Wokwi (Free Browser Simulator)
 
 1. Open [https://wokwi.com/projects/new/arduino-uno](https://wokwi.com/projects/new/arduino-uno).
 2. Paste `sketch/sketch.ino` into `sketch.ino`, paste `diagram.json` into `diagram.json`, and add the 4 libraries from `libraries.txt`.
@@ -132,7 +110,7 @@ flowchart TD
 
 ---
 
-## 7. Verification & Test Status
+## 6. Verification & Test Status
 
 | Check / Test | Category | Status | Details |
 | :--- | :--- | :--- | :--- |
