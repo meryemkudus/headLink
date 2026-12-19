@@ -128,7 +128,7 @@ flowchart TD
 
 ---
 
-## 8. Physical Prototype Figures
+## 7. Physical Prototype Figures
 
 ### Figure 1 — Breadboard Prototype & Live LCD Test
 *Arduino UNO R3, breadboard wiring, piezo buzzer, GY-521 MPU sensor, and 16x2 I2C LCD displaying `Return Neutral` / `> CALL NURSE` during live tilt testing.*
