@@ -19,11 +19,12 @@
 ### Head Movement Controls
 | Head Movement | Condition (Relative to Calibrated Neutral) | System Action |
 | :--- | :--- | :--- |
-| **Right Tilt** | `tiltX > +3.5 m/s²` (~21°) | Select **next** message (`1 → 2 → 3 → 4 → 1`) |
-| **Left Tilt** | `tiltX < -3.5 m/s²` (~21°) | Select **previous** message (`1 → 4 → 3 → 2 → 1`) |
-| **Forward Tilt (Nod)** | `tiltY > +3.5 m/s²` (~21°) | **Confirm** selected message + beep buzzer (`1000 Hz`, `400 ms`) |
-| **Return to Neutral** | `|tiltX| < 1.5` **and** `|tiltY| < 1.5 m/s²` (~9°) | Unlock system for the next movement (prevents accidental repeats) |
-| **Calibration Button** | Press blue `CALIBRATE` button (`D2`) | Save current head posture as neutral (`zeroX`, `zeroY`) + short chirp |
+| **Right Tilt** | `tiltLR > +3.5 m/s²` (~21°, held `200 ms`) | Select **next** message (`1 → 2 → 3 → 4 → 1`) |
+| **Left Tilt** | `tiltLR < -3.5 m/s²` (~21°, held `200 ms`) | Select **previous** message (`1 → 4 → 3 → 2 → 1`) |
+| **Forward Tilt (Nod)** | `tiltFB > +3.5 m/s²` (~21°, held `200 ms`) | **Confirm** selected message + beep buzzer (`1000 Hz`, `400 ms`) + log `Selection Time` |
+| **Backward Tilt** | `tiltFB < -3.5 m/s²` (~21°, held `200 ms`) | Display **`** RESPONSE! **` / `NO`** for 2 s + low beep (`600 Hz`, `250 ms`) |
+| **Return to Neutral** | `|tiltLR| < 1.5` **and** `|tiltFB| < 1.5 m/s²` (~9°) | Unlock system for the next movement (prevents accidental repeats) |
+| **Auto-Calibration** | Automatic on power-up or Arduino **Reset** button | Averages 10 samples (`zeroX, zeroY, zeroZ`), auto-detects gravity axis (flat or vertical mount), displays `** CALIBRATED **` |
 
 ---
 
@@ -136,7 +137,7 @@ flowchart TD
 | Check / Test | Category | Status | Details |
 | :--- | :--- | :--- | :--- |
 | `diagram.json` syntax & official Wokwi pin verification | Static / Config | **VERIFIED (Passed)** | Valid JSON (`5 parts`, `12 connections`); all types and pin names verified against `docs.wokwi.com`. |
-| Local AVR Compilation (`arduino:avr:uno`, `--warnings all`) | Build / Compiler | **VERIFIED (Passed)** | Compiled with `arduino-cli 1.4.1` and `arduino:avr 1.8.7`: **0 errors, 0 sketch warnings**. Flash: `16,562 / 32,256 bytes (51%)`, SRAM: `1,053 / 2,048 bytes (51%)`. |
+| Local AVR Compilation (`arduino:avr:uno`, `--warnings all`) | Build / Compiler | **VERIFIED (Passed)** | Compiled with `arduino-cli 1.4.1` and `arduino:avr 1.8.7`: **0 errors, 0 sketch warnings**. Flash: `11,390 / 32,256 bytes (35%)`, SRAM: `1,041 / 2,048 bytes (50%)`. Uses direct `Wire.h` I2C register access (compatible with both `WHO_AM_I = 0x68` MPU6050 and `0x70` MPU6500) + `Wire.setWireTimeout(25000, true)`. |
 | Wokwi Live Test — Neutral Position | Wokwi Simulation | **VERIFIED (Passed)** | Serial log confirmed stable `State=READY` at neutral (`tiltX ≈ 0.00 to -1.47`, `tiltY ≈ ±0.49`) with zero false triggers. |
 | Wokwi Live Test — Right Tilt & Anti-Repeat Hold Lock | Wokwi Simulation | **VERIFIED (Passed)** | Serial log confirmed `RIGHT TILT -> NEED WATER` (wrap-around from `CALL NURSE`) and `RIGHT TILT -> NEED HELP`, staying locked in `WAIT_NEUTRAL` while held (`tiltX = 9.81–10.30 m/s²`) with zero repeated commands. |
 | Wokwi Live Test — Left Tilt & Anti-Repeat Hold Lock | Wokwi Simulation | **VERIFIED (Passed)** | Serial log confirmed `LEFT TILT -> CALL NURSE` (wrap-around from `NEED WATER`), staying locked in `WAIT_NEUTRAL` while held (`tiltX = -11.28 m/s²`). |

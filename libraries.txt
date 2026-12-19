@@ -1,6 +1,4 @@
 # Wokwi Library List
 # See https://docs.wokwi.com/guides/libraries
-Adafruit MPU6050
-Adafruit Unified Sensor
-Adafruit BusIO
+# Note: MPU6050 / MPU6500 is read directly over built-in Wire.h
 LiquidCrystal I2C
