@@ -35,7 +35,8 @@ headLink_project/
 │   └── sketch.ino            # Arduino UNO R3 firmware (Wire.h, 4-state FSM, auto gravity-axis calibration)
 ├── images/
 │   ├── breadboard_prototype.jpg  # Live breadboard prototype test showing LCD output
-│   └── enclosure_assembly.jpg    # 3D-printed enclosure with Arduino UNO, battery pack & I2C LCD
+│   ├── enclosure_exterior.jpg    # 3D-printed enclosure exterior with angled LCD, power switch, USB & DC jack
+│   └── enclosure_assembly.jpg    # 3D-printed enclosure internal assembly with Arduino UNO, battery pack & I2C LCD
 ├── build/
 │   ├── sketch.ino.hex        # Compiled AVR firmware
 │   └── sketch.ino.elf        # Compiled ELF binary (used by wokwi.toml)
@@ -135,7 +136,12 @@ flowchart TD
 
 ![HeadLink Breadboard Prototype](images/breadboard_prototype.jpg)
 
-### Figure 2 — 3D-Printed Enclosure Internal Assembly
+### Figure 2 — 3D-Printed Enclosure Exterior
+*Finished 3D-printed enclosure featuring an angled 16x2 I2C LCD display, power rocker switch, USB-B programming port, and DC barrel jack.*
+
+![HeadLink 3D-Printed Enclosure Exterior](images/enclosure_exterior.jpg)
+
+### Figure 3 — 3D-Printed Enclosure Internal Assembly
 *Compact custom 3D-printed enclosure housing the Arduino UNO R3, onboard battery pack with power switch, and integrated 16x2 I2C LCD module.*
 
 ![HeadLink 3D-Printed Enclosure Assembly](images/enclosure_assembly.jpg)
